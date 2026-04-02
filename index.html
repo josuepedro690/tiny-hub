@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TiNY HUB — Community Through Food · Tiny, Ontario</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;600;700;900&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F0E8;--dark:#0E1A14;--forest:#1A5A30;--forest-l:#2A7A45;
+  --terracotta:#C85028;--terra-l:#E07048;--yellow:#F8D828;--yellow-l:#FCEA60;
+  --cream:#F0E8D0;--cream2:#E4D8B8;--text:#1A1808;--muted:#7A7060;--white:#FFFDF5;
+}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Lora',serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+
+nav{position:fixed;top:0;width:100%;z-index:200;padding:1.2rem 5rem;display:flex;justify-content:space-between;align-items:center;background:rgba(245,240,232,.96);backdrop-filter:blur(14px);border-bottom:1px solid rgba(26,90,48,.15)}
+.logo{font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:1.5rem;color:var(--forest);letter-spacing:1px;text-transform:uppercase}
+.logo span{color:var(--terracotta)}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:.82rem;font-family:'Big Shoulders Display',sans-serif;font-weight:600;letter-spacing:1px;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--forest)}
+.nav-btn{background:var(--forest);color:white;padding:.65rem 1.8rem;text-decoration:none;font-family:'Big Shoulders Display',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;transition:all .25s}
+.nav-btn:hover{background:var(--dark);transform:translateY(-2px)}
+
+/* HERO — big display type, earthy layers */
+.hero{min-height:100vh;padding-top:72px;position:relative;overflow:hidden;display:flex;align-items:center}
+.hero-bg{position:absolute;inset:0;background:var(--forest)}
+.hero-pattern{position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0px,rgba(255,255,255,.025) 1px,transparent 1px,transparent 40px),repeating-linear-gradient(-45deg,rgba(255,255,255,.025) 0px,rgba(255,255,255,.025) 1px,transparent 1px,transparent 40px)}
+.hero-circle{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(200,80,40,.3),transparent 70%);top:50%;right:-100px;transform:translateY(-50%)}
+.hero-content{position:relative;z-index:1;padding:7rem 6rem;max-width:750px}
+.h-eyebrow{display:inline-flex;align-items:center;gap:.6rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:.5rem 1.2rem;font-family:'Big Shoulders Display',sans-serif;font-size:.7rem;color:rgba(255,255,255,.75);font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:2.5rem;animation:fadeUp .8s ease both}
+.hero h1{font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(5rem,12vw,11rem);line-height:.85;letter-spacing:-2px;text-transform:uppercase;color:white;margin-bottom:1.5rem;animation:fadeUp .8s ease both .1s}
+.hero h1 .line2{color:var(--yellow);font-size:.45em;letter-spacing:5px;display:block}
+.hero h1 .line3{font-size:.35em;color:rgba(255,255,255,.4);font-weight:400;letter-spacing:8px;display:block;font-family:'Lora',serif;font-style:italic}
+.hero-desc{font-size:1rem;color:rgba(255,255,255,.6);line-height:1.9;max-width:480px;margin-bottom:3rem;animation:fadeUp .8s ease both .2s}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp .8s ease both .3s}
+.btn-yellow{background:var(--yellow);color:var(--dark);padding:1rem 2.5rem;text-decoration:none;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:.88rem;letter-spacing:1px;text-transform:uppercase;transition:all .3s;box-shadow:0 8px 24px rgba(248,216,40,.3)}
+.btn-yellow:hover{background:var(--yellow-l);transform:translateY(-3px);box-shadow:0 16px 40px rgba(248,216,40,.3)}
+.btn-ghost{border:1px solid rgba(255,255,255,.3);color:rgba(255,255,255,.8);padding:1rem 2.5rem;text-decoration:none;font-family:'Big Shoulders Display',sans-serif;font-size:.88rem;letter-spacing:1px;text-transform:uppercase;transition:all .3s}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+
+/* STATS */
+.stats{background:var(--yellow);padding:2rem 5rem;display:flex;justify-content:space-around;flex-wrap:wrap;gap:2rem}
+.stat-item{text-align:center}
+.stat-n{font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:3rem;color:var(--dark);line-height:1}
+.stat-l{font-family:'Big Shoulders Display',sans-serif;font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:rgba(14,26,20,.6);margin-top:.3rem;font-weight:700}
+
+/* ABOUT */
+.about{padding:9rem 6rem;display:grid;grid-template-columns:1fr 1fr;gap:7rem;align-items:center;background:var(--white)}
+.sl{font-family:'Big Shoulders Display',sans-serif;font-size:.65rem;letter-spacing:4px;text-transform:uppercase;color:var(--terracotta);font-weight:700;margin-bottom:1rem;display:block}
+.sh{font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(2.5rem,4vw,3.8rem);color:var(--dark);line-height:.95;letter-spacing:-1px;text-transform:uppercase;margin-bottom:1.5rem}
+.sh em{color:var(--forest);font-style:italic;font-family:'Lora',serif;font-size:.85em;font-weight:400}
+.about p{color:var(--muted);line-height:1.95;font-size:.97rem;margin-bottom:1rem}
+.vibes{display:flex;flex-direction:column;gap:.8rem;margin-top:1.5rem}
+.vibe{display:flex;align-items:flex-start;gap:1rem;padding:1rem 1.3rem;background:var(--cream);border-right:3px solid transparent;transition:all .25s}
+.vibe:hover{border-color:var(--forest);background:rgba(26,90,48,.04)}
+.vibe-icon{font-size:1.3rem;flex-shrink:0;margin-top:.1rem}
+.vibe-text strong{display:block;font-size:.88rem;color:var(--dark);margin-bottom:.2rem;font-family:'Big Shoulders Display',sans-serif;letter-spacing:.5px}
+.vibe-text span{font-size:.82rem;color:var(--muted);line-height:1.5}
+.quote-card{background:var(--terracotta);padding:3rem}
+.qc-tag{font-family:'Big Shoulders Display',sans-serif;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:1.5rem;display:block}
+.qc-stars{color:var(--yellow);letter-spacing:2px;margin-bottom:.8rem;font-size:.9rem}
+.qc-text{font-style:italic;font-size:1.05rem;color:rgba(255,255,255,.8);line-height:1.75;margin-bottom:1rem}
+.qc-author{color:rgba(255,255,255,.4);font-size:.75rem;font-family:'Big Shoulders Display',sans-serif;font-weight:700;letter-spacing:1px}
+
+/* MENU */
+.menu-s{padding:9rem 6rem;background:var(--bg)}
+.menu-header{text-align:center;margin-bottom:5rem}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.mc{background:var(--white);padding:2.5rem;text-align:center;border-bottom:4px solid transparent;transition:all .3s}
+.mc:hover{border-color:var(--forest);transform:translateY(-6px);box-shadow:0 20px 50px rgba(26,90,48,.08)}
+.mc-emoji{font-size:2.8rem;margin-bottom:1rem;display:block}
+.mc-name{font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:1.3rem;color:var(--dark);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.5px}
+.mc-desc{color:var(--muted);font-size:.85rem;line-height:1.7}
+
+/* REVIEWS */
+.reviews{padding:9rem 6rem;background:var(--dark)}
+.rh{text-align:center;margin-bottom:5rem}
+.rh .sh{color:white}
+.rh .sl{color:rgba(255,255,255,.3)}
+.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.06)}
+.rev{background:var(--dark);padding:3rem;transition:background .3s}
+.rev:hover{background:rgba(200,80,40,.05)}
+.rev-s{color:var(--yellow);letter-spacing:3px;margin-bottom:1.5rem;font-size:.9rem}
+.rev-t{font-style:italic;color:rgba(255,255,255,.6);font-size:.97rem;line-height:1.8;margin-bottom:2rem}
+.rev-a{display:flex;align-items:center;gap:1rem}
+.rev-av{width:44px;height:44px;background:var(--forest);display:flex;align-items:center;justify-content:center;color:white;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:.9rem;flex-shrink:0}
+.rev-n{color:white;font-size:.88rem;font-family:'Big Shoulders Display',sans-serif;font-weight:700;letter-spacing:.5px}
+.rev-l{color:rgba(255,255,255,.3);font-size:.72rem}
+
+/* CONTACT */
+.contact{padding:9rem 6rem;background:var(--cream);display:grid;grid-template-columns:1fr 1fr;gap:7rem}
+.contact h2{font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(2.5rem,4vw,3.8rem);color:var(--dark);text-transform:uppercase;line-height:.95;margin-bottom:1rem}
+.contact>div>p{color:var(--muted);line-height:1.9;margin-bottom:2rem}
+.cl{display:flex;flex-direction:column;gap:1rem}
+.ci{display:flex;align-items:center;gap:1rem;background:white;padding:1.3rem 1.8rem;border-bottom:3px solid transparent;transition:all .25s;box-shadow:0 4px 16px rgba(0,0,0,.04)}
+.ci:hover{border-color:var(--forest)}
+.ci-i{width:44px;height:44px;background:var(--forest);display:flex;align-items:center;justify-content:center;color:white;font-size:1.1rem;flex-shrink:0}
+.ci-l{font-family:'Big Shoulders Display',sans-serif;font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;font-weight:700}
+.ci-v{color:var(--dark);font-size:.9rem;margin-top:.2rem;font-family:'Big Shoulders Display',sans-serif;font-weight:600}
+.hcard{background:var(--dark);padding:3rem}
+.hcard h3{font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:1.5rem;letter-spacing:1px;text-transform:uppercase;color:var(--yellow);margin-bottom:2rem}
+.hr{display:flex;justify-content:space-between;padding:.9rem 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:.88rem}
+.hr:last-of-type{border:none}
+.hd{color:rgba(255,255,255,.4)}
+.ht{color:var(--yellow);font-family:'Big Shoulders Display',sans-serif;font-weight:700;letter-spacing:.5px}
+.hcl{color:rgba(255,255,255,.15)}
+.cb{display:block;text-align:center;background:var(--forest);color:white;padding:1.1rem;text-decoration:none;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:.9rem;letter-spacing:1px;text-transform:uppercase;margin-top:2rem;transition:all .3s}
+.cb:hover{background:var(--terracotta);transform:translateY(-2px)}
+
+footer{background:var(--dark);border-top:2px solid var(--yellow);padding:3rem 6rem;display:flex;justify-content:space-between;align-items:center}
+.fl{font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:1.2rem;color:white;letter-spacing:1px;text-transform:uppercase}
+.fl span{color:var(--yellow)}
+.fc{color:rgba(255,255,255,.3);font-size:.75rem}
+.fls{display:flex;gap:2rem}
+.fls a{color:rgba(255,255,255,.35);text-decoration:none;font-family:'Big Shoulders Display',sans-serif;font-size:.75rem;letter-spacing:1px;transition:color .2s}
+.fls a:hover{color:var(--yellow)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:960px){
+  nav{padding:1rem 1.5rem}.nav-links{display:none}
+  .hero{padding:0}.hero-content{padding:5rem 1.5rem 4rem}
+  .stats{padding:2rem 1.5rem}
+  .about,.contact{grid-template-columns:1fr;padding:5rem 1.5rem;gap:3rem}
+  .menu-s,.reviews{padding:5rem 1.5rem}
+  .menu-grid,.rg{grid-template-columns:1fr 1fr}
+  footer{flex-direction:column;gap:1.5rem;text-align:center;padding:2.5rem 1.5rem}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">TiNY <span>HUB</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Visit</a></li>
+  </ul>
+  <a href="tel:17055333949" class="nav-btn">📞 (705) 533-3949</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-circle"></div>
+  <div class="hero-content">
+    <div class="h-eyebrow">🌲 Tiny Township, Ontario · Community Through Food</div>
+    <h1>TiNY<br><span class="line2">HUB</span><br><span class="line3">Breakfast · Lunch · Community</span></h1>
+    <p class="hero-desc">Georgian Bay's most charming breakfast spot. All-day breakfast, homemade food, local art, and the kind of warm service that keeps you coming back every week.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-yellow">🍳 See Our Menu</a>
+      <a href="tel:17055333949" class="btn-ghost">📞 (705) 533-3949</a>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat-item"><div class="stat-n">4.9⭐</div><div class="stat-l">Google Rating</div></div>
+  <div class="stat-item"><div class="stat-n">122+</div><div class="stat-l">Happy Customers</div></div>
+  <div class="stat-item"><div class="stat-n">ALL DAY</div><div class="stat-l">Breakfast Served</div></div>
+  <div class="stat-item"><div class="stat-n">LOCAL</div><div class="stat-l">Art On Display</div></div>
+</div>
+
+<section class="about" id="about">
+  <div>
+    <span class="sl">Our Story</span>
+    <h2 class="sh">Tiny Township's <em>Hidden Gem</em></h2>
+    <p>Tucked away on Cedar Point Road in Tiny, Ontario, The TiNY HUB is the kind of place you discover by accident and can't stop telling people about. Homemade food, great coffee, local art on the walls, and the warmest team in Georgian Bay.</p>
+    <p>Whether you're a local regular or passing through on a road trip — you'll leave full, happy, and already thinking about when to come back.</p>
+    <div class="vibes">
+      <div class="vibe"><span class="vibe-icon">🍳</span><div class="vibe-text"><strong>All-Day Breakfast</strong><span>Best pancakes, eggs benny, black bean wraps and more</span></div></div>
+      <div class="vibe"><span class="vibe-icon">☕</span><div class="vibe-text"><strong>Great Coffee</strong><span>Not your typical diner coffee — genuinely great</span></div></div>
+      <div class="vibe"><span class="vibe-icon">🎨</span><div class="vibe-text"><strong>Local Art</strong><span>Ontario artists on display — and for sale!</span></div></div>
+      <div class="vibe"><span class="vibe-icon">🌲</span><div class="vibe-text"><strong>Community First</strong><span>A gathering spot for locals and visitors alike</span></div></div>
+    </div>
+  </div>
+  <div class="quote-card">
+    <span class="qc-tag">Customer Review · 5 Stars</span>
+    <div class="qc-stars">★★★★★</div>
+    <p class="qc-text">"One would not expect to find an offering of this quality in a location like this. The food was executed very well, filled with local art — a wonderful, welcomed addition to the community. We can't wait to be back!"</p>
+    <div class="qc-author">— Google Review, Tiny Ontario</div>
+  </div>
+</section>
+
+<section class="menu-s" id="menu">
+  <div class="menu-header">
+    <span class="sl">What We Serve</span>
+    <h2 class="sh" style="text-align:center">Fresh, <em>Homemade</em>, Every Day</h2>
+  </div>
+  <div class="menu-grid">
+    <div class="mc"><span class="mc-emoji">🥞</span><div class="mc-name">Best Pancakes</div><div class="mc-desc">"Best pancakes in all of the world" — according to a very credible reviewer (someone's daughter, world traveller)</div></div>
+    <div class="mc"><span class="mc-emoji">🍳</span><div class="mc-name">Eggs Benedict</div><div class="mc-desc">Beautifully made, five stars across the board, consistently outstanding</div></div>
+    <div class="mc"><span class="mc-emoji">🌯</span><div class="mc-name">Black Bean Wrap</div><div class="mc-desc">Big serving, small price, delicious taste — all fresh ingredients. Wow.</div></div>
+    <div class="mc"><span class="mc-emoji">🥩</span><div class="mc-name">Reuben Sandwich</div><div class="mc-desc">Homemade dressing, generous portions — one of the best you'll have</div></div>
+    <div class="mc"><span class="mc-emoji">🍵</span><div class="mc-name">Medicinal Hot Chocolate</div><div class="mc-desc">Cinnamon, cardamom, maple syrup, Himalayan salt — soothing and unique</div></div>
+    <div class="mc"><span class="mc-emoji">☕</span><div class="mc-name">Exceptional Coffee</div><div class="mc-desc">Great flavour, smooth espresso — not your typical small-town coffee</div></div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="rh">
+    <span class="sl">What People Say</span>
+    <h2 class="sh">4.9 Stars. <em style="color:var(--yellow);font-family:'Lora',serif;font-weight:400;font-style:italic">Always.</em></h2>
+  </div>
+  <div class="rg">
+    <div class="rev"><div class="rev-s">★★★★★</div><p class="rev-t">"My daughter gave me gift certificates to local breakfast restaurants — TiNY HUB is the best! Friendly, excellent quality food and great atmosphere. A must-do place. Bought a sausage roll that I'm eating right now!"</p><div class="rev-a"><div class="rev-av">M</div><div><div class="rev-n">Margaret K.</div><div class="rev-l">Tiny, Ontario · Google</div></div></div></div>
+    <div class="rev"><div class="rev-s">★★★★★</div><p class="rev-t">"We are so happy to have the TiNY Hub here. The coffee was great and all the dishes were executed very well. One would not expect this quality in a location like this. Can't wait to be back!"</p><div class="rev-a"><div class="rev-av">P</div><div><div class="rev-n">Peter T.</div><div class="rev-l">Georgian Bay · Google</div></div></div></div>
+    <div class="rev"><div class="rev-s">★★★★★</div><p class="rev-t">"One of the best lunches I've had in a long time. Delicious chowder and corned beef on rye. Very delicious. The setting is beautiful and cosy and done very artfully. Five stars across the board!"</p><div class="rev-a"><div class="rev-av">D</div><div><div class="rev-n">David R.</div><div class="rev-l">Ontario · Google</div></div></div></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div>
+    <span class="sl">Find Us</span>
+    <h2>Come Eat With Us</h2>
+    <p>On Cedar Point Road in Tiny Township, Ontario. Open Tuesday through Saturday. Pull over, come in, and enjoy the best breakfast in Georgian Bay.</p>
+    <div class="cl">
+      <div class="ci"><div class="ci-i">📍</div><div><div class="ci-l">Address</div><div class="ci-v">520 Cedar Point Rd, Tiny, ON L9M 0H1</div></div></div>
+      <div class="ci"><div class="ci-i">📞</div><div><div class="ci-l">Phone</div><div class="ci-v">(705) 533-3949</div></div></div>
+    </div>
+  </div>
+  <div>
+    <div class="hcard">
+      <h3>Hours</h3>
+      <div class="hr"><span class="hd">Monday</span><span class="hcl">Closed</span></div>
+      <div class="hr"><span class="hd">Tue – Sat</span><span class="ht">7:00 AM – 3:00 PM</span></div>
+      <div class="hr"><span class="hd">Sunday</span><span class="hcl">Closed</span></div>
+      <a href="tel:17055333949" class="cb">📞 Call (705) 533-3949</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fl">TiNY <span>HUB</span></div>
+  <div class="fc">© 2025 The TiNY HUB · Tiny Township, Ontario · All rights reserved.</div>
+  <div class="fls"><a href="#menu">Menu</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></div>
+</footer>
+</body>
+</html>
